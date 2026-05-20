@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Neon - Modern Ordering Demo</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">☕ Café<span>Neon</span></div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Brewed to <br><span>Perfection</span></h1>
+            <p>Experience the finest artisanal coffee and fresh bakes in a cozy glassmorphic atmosphere.</p>
+            <a href="#menu" class="btn">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Main Content Wrapper (Menu & Cart side-by-side on desktop) -->
+    <div class="main-container">
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu">
+            <h2>Our Menu</h2>
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items will be injected here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sidebar Cart Section -->
+        <aside class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3>Your Order</h3>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will appear here dynamically -->
+                <p class="empty-msg">Your cart is empty.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="cart-total">Reference: ₹0</span>
+                </div>
+                <button class="btn checkout-btn" id="checkout-btn" onclick="startPaymentFlow()" disabled>Proceed to Payment</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Multi-Stage Presentation Overlay (Handles Payment & Order States) -->
+    <div class="overlay" id="presentation-overlay">
+        <!-- Step 1 & 2: Loading State Card -->
+        <div class="modal-card modal-step hidden" id="loading-card">
+            <div class="spinner"></div>
+            <p id="loading-text">Generating payment link...</p>
+        </div>
+
+        <!-- Step 3: Fake Payment Gateway Page -->
+        <div class="modal-card modal-step hidden" id="payment-card">
+            <div class="success-icon check-green">✓</div>
+            <h2>Payment Ready</h2>
+            <div class="payment-details">
+                <p><strong>UPI ID:</strong> demo@upi</p>
+                <p><strong>Amount:</strong> <span id="pay-amount">₹0</span></p>
+                <p><strong>Ref No:</strong> <span class="txn-id">TXN10284</span></p>
+            </div>
+            <button class="btn pay-now-btn" onclick="executePayment()">Pay Now</button>
+        </div>
+
+        <!-- Step 4: Success Screen -->
+        <div class="modal-card modal-step hidden" id="success-card">
+            <div class="success-icon pulse">✓</div>
+            <h2 class="text-success">Payment Successful</h2>
+            <div class="payment-details text-center">
+                <p><strong>Transaction ID:</strong> <span class="txn-id">TXN10284</span></p>
+                <p><strong>Status:</strong> <span class="badge-success">Confirmed</span></p>
+            </div>
+        </div>
+
+        <!-- Step 5: Fake Order Sync Screen -->
+        <div class="modal-card modal-step hidden" id="sync-card">
+            <div class="spinner border-orange"></div>
+            <h2>Syncing order...</h2>
+            <p>Sending details to the kitchen display network.</p>
+        </div>
+
+        <!-- Step 6: Final Order Token & Processing Screen -->
+        <div class="modal-card modal-step hidden" id="order-final-card">
+            <div class="success-icon check-orange">✓</div>
+            <h2 class="text-orange">Order Sent Successfully</h2>
+            <div class="order-details">
+                <p><strong>Order ID:</strong> CAF102</p>
+                <p><strong>Token Number:</strong> <span class="token-highlight">15</span></p>
+                <p><strong>Status:</strong> <span class="badge-orange">Preparing</span></p>
+            </div>
+            <!-- Progress Animation Bar -->
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <p class="progress-caption">Your order is being prepared by our barista!</p>
+            <button class="btn reset-btn" onclick="resetDemo()">Close & Reset Demo</button>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
